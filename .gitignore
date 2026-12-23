@@ -1,0 +1,39 @@
+# --- Dependencias (Node / NestJS / Vue) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Compilados / Build ---
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+
+# --- Variables de entorno y secretos (NUNCA subir a Git) ---
+.env
+.env.*
+!.env.example
+
+# --- Docker (volúmenes locales, certificados y overrides) ---
+docker-compose.override.yml
+data/
+mysql-data/
+postgres-data/
+volumes/
+*.pem
+*.key
+
+# --- Logs y cobertura ---
+logs/
+*.log
+coverage/
+.nyc_output/
+
+# --- Editores y Sistema Operativo ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,34 @@
+# Dependencias locales (se instalan limpias dentro del contenedor)
+node_modules
+npm-debug.log
+pnpm-debug.log
+yarn-error.log
+
+# Compilados previos (se generan de cero dentro del Dockerfile)
+dist
+dist-ssr
+build
+*.tsbuildinfo
+
+# Control de versiones y archivos de Docker
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+docker-compose*.yml
+
+# Variables de entorno y secretos (se pasan por docker-compose o -e, nunca dentro de la imagen)
+.env
+.env.*
+
+# Logs, pruebas y cobertura
+coverage
+logs
+*.log
+
+# Editores y Sistema Operativo
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+README.md
