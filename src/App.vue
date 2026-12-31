@@ -25,6 +25,9 @@ const linkInactivo = 'text-[#1c1c1c] hover:shadow-[inset_3px_3px_6px_#daddd8,ins
           <li class="list-pag">
             <RouterLink to="/entrega" :class="[linkBase, $route.path === '/entrega' ? linkActivo : linkInactivo]">Registrar Entregas</RouterLink>
           </li>
+          <li class="list-pag">
+            <RouterLink to="/register-user" :class="[linkBase, $route.path === '/register-user' ? linkActivo : linkInactivo]">Registrar Usuario</RouterLink>
+          </li>          
         </ul>
       </nav>
     </header>

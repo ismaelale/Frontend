@@ -9,6 +9,37 @@ const entregadoo = ref(true)
 const mensajeError = ref('')
 const mensajeExitoso = ref('')
 const enviado = ref(false)
+const cargando = ref(false)
+
+const descargarPdf = async () => {
+  try {
+    cargando.value = true;
+
+    const api = await fetch('/api/reports/reporte-prestamo');
+
+    if (!api.ok) {
+      throw new Error('Error de conexión al generar el PDF');
+    }
+
+    const blob = await api.blob();
+
+    // Crear enlace temporal y disparar la descarga
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'reporte-prestamos.pdf';
+    document.body.appendChild(link);
+    link.click();
+
+    // Limpiar recursos
+    link.remove();
+    window.URL.revokeObjectURL(url);
+  } catch (error) {
+    console.error(error);
+  } finally {
+    cargando.value = false;
+  }
+};
 
 async function VistaPrestamo(): Promise<void>{ 
     
@@ -135,6 +166,21 @@ onMounted(() => {
       CAMBIO 7: quité el v-if="vistaActiva === 'home'" de esta sección. Ese v-if venía de la vista del menú;
       aquí no existe vistaActiva y la tabla nunca se mostraría. Si en esta vista sí tienes esa variable, vuelve a ponerlo.
     -->
+    <section>
+      <div>
+        <button
+        @click="descargarPdf"
+        :disabled="cargando"
+        class="inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#1c1c1c] px-8 py-3.5 text-sm font-medium text-[#fafaff] shadow-[6px_6px_12px_#daddd8,-6px_-6px_12px_#fafaff] transition hover:bg-black active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#1c1c1c] disabled:active:scale-100 sm:w-auto"
+      >
+        <!-- CAMBIO 3: ícono de descarga decorativo -->
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4H3v-4M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        {{ cargando ? 'Generando Reporte' : 'Descargar Reporte de Prestamos' }}
+      </button>
+      </div>
+    </section>
     <section class="rounded-[2rem] bg-[#eef0f2] p-6 shadow-[10px_10px_20px_#daddd8,-10px_-10px_20px_#fafaff] sm:p-8">
       <h2 class="mb-5 text-xl font-semibold text-[#1c1c1c]">Prestamos</h2>
 

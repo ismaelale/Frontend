@@ -4,6 +4,7 @@ import DashBoard from '@/views/DashBoard.vue'
 import ViewCatalogo from '@/views/ViewCatalogo.vue'
 import ViewPrestamos from '@/views/ViewPrestamos.vue'
 import ViewEntrega from '@/views/ViewEntrega.vue'
+import ViewRegisterUsuario from '@/views/ViewRegisterUsuario.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -32,6 +33,11 @@ const router = createRouter({
       path: '/entrega',
       name: 'entrega',
       component: ViewEntrega
+    },
+    {
+      path: '/register-user',
+      name: 'register-user',
+      component: ViewRegisterUsuario
     }
   ],
 })
