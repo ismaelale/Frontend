@@ -92,6 +92,7 @@ async function ingresoEntrega(): Promise<void> {
         }
 
         await api.json();
+        await VistaPrestamo();
         mensajeExitoso.value = 'Registro de Entrega Exitoso';
     }catch(error: any){
         mensajeError.value = error.message || 'Problemans'
